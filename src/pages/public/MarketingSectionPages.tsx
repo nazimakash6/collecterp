@@ -20,7 +20,7 @@ import {
   Input,
   Select,
   StatusBadge,
-} from '../../design-system';
+} from '../../components';
 import { apiClient, type ApiEnvelope } from '../../services/apiClient';
 
 const EIGHTEEN_MODULES = [

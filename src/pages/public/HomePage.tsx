@@ -19,7 +19,7 @@ import {
   Input,
   KpiCard,
   StatusBadge,
-} from '../../design-system';
+} from '../../components';
 import { useLocaleStore } from '../../i18n/useLocaleStore';
 
 export const HomePage: React.FC = () => {

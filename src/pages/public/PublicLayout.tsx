@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import { ArrowRight, Globe, Menu, ShieldCheck, X } from 'lucide-react';
-import { Button, CollectaLogo } from '../../design-system';
+import { Button, CollectaLogo } from '../../components';
 import { useLocaleStore } from '../../i18n/useLocaleStore';
 import { useAuthStore } from '../../stores/authStore';
 

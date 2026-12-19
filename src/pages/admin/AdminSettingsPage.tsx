@@ -11,7 +11,7 @@ import {
   StatusBadge,
   Tabs,
   ToggleSwitch,
-} from '../../design-system';
+} from '../../components';
 import { apiClient, type ApiEnvelope } from '../../services/apiClient';
 import { useAuthStore } from '../../stores/authStore';
 

@@ -20,7 +20,7 @@ import {
   KpiCard,
   PortfolioDonutChart,
   StatusBadge,
-} from '../../design-system';
+} from '../../components';
 import { apiClient, type ApiEnvelope } from '../../services/apiClient';
 
 export function formatMoney(amount: number | string | null | undefined, currency = 'USD'): string {

@@ -28,7 +28,7 @@ import {
   StatusBadge,
   Tabs,
   ToggleSwitch,
-} from '../../design-system';
+} from '../../components';
 import { useLocaleStore } from '../../i18n/useLocaleStore';
 import { apiClient, type ApiEnvelope } from '../../services/apiClient';
 import { useAuthStore } from '../../stores/authStore';

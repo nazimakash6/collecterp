@@ -9,7 +9,7 @@ import {
   Settings,
   Users,
 } from 'lucide-react';
-import { PortalShell } from '../../design-system';
+import { PortalShell } from '../../components';
 import { useLocaleStore } from '../../i18n/useLocaleStore';
 import { useAuthStore } from '../../stores/authStore';
 import { AdminCollectionsOverview } from './AdminCollectionsOverview';

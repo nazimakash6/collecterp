@@ -19,7 +19,7 @@ import {
   Select,
   StatusBadge,
   ToggleSwitch,
-} from '../../design-system';
+} from '../../components';
 import { apiClient, type ApiEnvelope } from '../../services/apiClient';
 import { formatMoney } from './AdminCollectionsOverview';
 
