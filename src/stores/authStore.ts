@@ -49,6 +49,7 @@ interface AuthState {
   token: string | null;
   user: SessionUser | null;
   hydrating: boolean;
+  lastHydratedAt: number;
   setSession: (token: string, user: SessionUser) => void;
   clearSession: () => void;
   hydrateSession: () => Promise<void>;
@@ -68,27 +69,28 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   token: localStorage.getItem('collecta_access_token'),
   user: storedUser,
   hydrating: false,
+  lastHydratedAt: 0,
 
   setSession: (token, user) => {
     localStorage.setItem('collecta_access_token', token);
     localStorage.setItem('collecta_session_user', JSON.stringify(user));
-    set({ token, user });
+    set({ token, user, lastHydratedAt: Date.now() });
   },
 
   clearSession: () => {
     localStorage.removeItem('collecta_access_token');
     localStorage.removeItem('collecta_session_user');
-    set({ token: null, user: null });
+    set({ token: null, user: null, lastHydratedAt: 0 });
   },
 
   hydrateSession: async () => {
-    const token = get().token;
-    if (!token) return;
+    const { token, hydrating, lastHydratedAt } = get();
+    if (!token || hydrating || Date.now() - lastHydratedAt < 60000) return;
     set({ hydrating: true });
     try {
       const res = await apiClient.get<ApiEnvelope<SessionUser>>('/auth/me');
       localStorage.setItem('collecta_session_user', JSON.stringify(res.data.data));
-      set({ user: res.data.data, hydrating: false });
+      set({ user: res.data.data, hydrating: false, lastHydratedAt: Date.now() });
     } catch {
       get().clearSession();
       set({ hydrating: false });

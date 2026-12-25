@@ -4,10 +4,14 @@ import {
   AlertTriangle,
   BarChart3,
   Briefcase,
+  CalendarClock,
+  CreditCard,
   FileSpreadsheet,
+  Headphones,
   LayoutDashboard,
   Settings,
   Users,
+  Workflow,
 } from 'lucide-react';
 import { PortalShell } from '../../components';
 import { useLocaleStore } from '../../i18n/useLocaleStore';
@@ -20,6 +24,12 @@ import {
   AdminCasesListPage,
   AdminDisputesPage,
 } from './AdminCasesPages';
+import { AdminWorkflowsAndCommsPage } from './AdminWorkflowsAndCommsPage';
+import { AdminCollectorsPage } from './AdminCollectorsPage';
+import {
+  AdminPaymentsAndAccountingPage,
+  AdminPlansAndSettlementsPage,
+} from './AdminPlansAndPaymentsPage';
 import { AdminSettingsPage } from './AdminSettingsPage';
 
 export const AdminPortal: React.FC = () => {
@@ -62,6 +72,26 @@ export const AdminPortal: React.FC = () => {
       icon: <Briefcase className="w-5 h-5" strokeWidth={1.75} />,
     },
     {
+      to: '/admin/workflows',
+      label: 'Workflows & Notices',
+      icon: <Workflow className="w-5 h-5" strokeWidth={1.75} />,
+    },
+    {
+      to: '/admin/collectors',
+      label: 'Internal Collectors',
+      icon: <Headphones className="w-5 h-5" strokeWidth={1.75} />,
+    },
+    {
+      to: '/admin/payment-plans',
+      label: 'Plans & Settlements',
+      icon: <CalendarClock className="w-5 h-5" strokeWidth={1.75} />,
+    },
+    {
+      to: '/admin/payments',
+      label: 'Payments & GL Ledger',
+      icon: <CreditCard className="w-5 h-5" strokeWidth={1.75} />,
+    },
+    {
       to: '/admin/disputes',
       label: 'Disputes & Holds',
       icon: <AlertTriangle className="w-5 h-5" strokeWidth={1.75} />,
@@ -96,6 +126,11 @@ export const AdminPortal: React.FC = () => {
         <Route path="aging" element={<AdminPortfolioAgingPage />} />
         <Route path="cases" element={<AdminCasesListPage />} />
         <Route path="cases/:id" element={<AdminCaseDetailPage />} />
+        <Route path="workflows" element={<AdminWorkflowsAndCommsPage />} />
+        <Route path="collectors" element={<AdminCollectorsPage />} />
+        <Route path="payment-plans" element={<AdminPlansAndSettlementsPage />} />
+        <Route path="payments" element={<AdminPaymentsAndAccountingPage />} />
+        <Route path="reconciliation" element={<AdminPaymentsAndAccountingPage />} />
         <Route path="disputes" element={<AdminDisputesPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
