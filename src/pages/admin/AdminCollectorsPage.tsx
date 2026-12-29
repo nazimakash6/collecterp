@@ -354,15 +354,9 @@ export const AdminCollectorsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-unit-4">
         <div>
-          <p className="font-label text-label text-primary-blue uppercase tracking-wider">
-            COL-08 • Internal Collector Teams, Authority Limits & QA Governance
-          </p>
-          <h1 className="font-h1 text-h1 text-heading mt-0.5">
-            Internal Collectors & Recovery Desks
-          </h1>
+          <h1 className="font-h1 text-h1 text-heading">Internal Collectors &amp; Recovery Desks</h1>
           <p className="font-small text-small text-body mt-1">
-            Configure collector negotiation thresholds, monthly targets, internal commission rates,
-            and compliance QA reviews.
+            Manage in-house collector rosters, discount authority thresholds, monthly targets, and quality reviews.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-unit-2">

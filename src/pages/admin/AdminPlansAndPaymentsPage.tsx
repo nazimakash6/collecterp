@@ -422,15 +422,10 @@ export const AdminPlansAndSettlementsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-unit-4">
         <div>
-          <p className="font-label text-label text-primary-blue uppercase tracking-wider">
-            COL-11 • Structured Installments, Settlements & Promises-to-Pay
-          </p>
-          <h1 className="font-h1 text-h1 text-heading mt-0.5">
-            Payment Plans & Discounted Settlements
-          </h1>
+          <h1 className="font-h1 text-h1 text-heading">Payment Plans &amp; Settlements</h1>
           <p className="font-small text-small text-body mt-1">
-            Collector threshold: {policyLimits.max_collector_discount_percent}% max discount •{' '}
-            {policyLimits.max_installment_months} max months before mandatory supervisor approval.
+            Active collector authority: up to {policyLimits.max_collector_discount_percent}% remission and{' '}
+            {policyLimits.max_installment_months}-month installment schedules before supervisor sign-off.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-unit-2">
@@ -1139,12 +1134,12 @@ export const AdminPaymentsAndAccountingPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-unit-4">
         <div>
-          <p className="font-label text-label text-primary-blue uppercase tracking-wider">
-            COL-12 & COL-13 • Non-Custodial Payments, Waterfall Allocation & Double-Entry GL
-          </p>
-          <h1 className="font-h1 text-h1 text-heading mt-0.5">
-            Payments, Receipts & Accounting Reconciliation
+          <h1 className="font-h1 text-h1 text-heading">
+            Payments, Receipts &amp; General Ledger
           </h1>
+          <p className="font-small text-small text-body mt-1">
+            Direct-to-creditor payment register, offline deposit verification, waterfall receipts, and double-entry statement reconciliation.
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-unit-2">
           <Button
@@ -1163,11 +1158,6 @@ export const AdminPaymentsAndAccountingPage: React.FC = () => {
           </Button>
         </div>
       </div>
-
-      <AlertBanner tone="info" title="Non-Custodial Direct Settlement Boundary">
-        All online and offline debtor payments settle directly into your verified creditor bank
-        account or merchant gateway. Collecta ERP never holds or custodies third-party funds.
-      </AlertBanner>
 
       {msg && <AlertBanner tone="success">{msg}</AlertBanner>}
       {err && <AlertBanner tone="danger">{err}</AlertBanner>}

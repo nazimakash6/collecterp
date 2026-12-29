@@ -6,3 +6,5 @@ export * from './Overlays';
 export * from './DataTable';
 export * from './FinancialCharts';
 export * from './PortalShell';
+export * from './ScrollReveal';
+export * from './HeroVectorCanvas';

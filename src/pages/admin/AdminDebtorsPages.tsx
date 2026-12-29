@@ -126,7 +126,7 @@ export const AdminDebtorsDirectory: React.FC = () => {
       await apiClient.post('/admin/debtors-merge', {
         primary_debtor_id: primaryId,
         duplicate_debtor_id: duplicateId,
-        reason: 'Consolidated duplicate debtor identity via COL-03 scanner',
+        reason: 'Consolidated duplicate debtor profile after tax ID and contact review',
       });
       setDupOpen(false);
       setMsg('Duplicate debtor merged cleanly into primary debtor record.');

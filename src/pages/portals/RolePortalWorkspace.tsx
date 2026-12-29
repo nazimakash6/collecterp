@@ -30,45 +30,75 @@ const PORTAL_CONFIG: Record<
   {
     title: string;
     subtitle: string;
-    upcomingWave: string;
-    modules: string[];
+    capabilities: string[];
   }
 > = {
   admin: {
-    title: 'Creditor Administration',
-    subtitle: 'Manage accounts receivable, aging portfolios, automated reminders, payment plans, and marketplace hiring.',
-    upcomingWave: 'Wave 02 — Core Collections (Creditors, Debtors, Receivables & Cases)',
-    modules: ['COL-01 Dashboard', 'COL-02 Creditor Settings', 'COL-03 Debtors', 'COL-04 Receivables', 'COL-05 Portfolio Aging', 'COL-06 Collection Cases'],
+    title: 'Creditor Workspace',
+    subtitle:
+      'Manage accounts receivable, aging cohorts, automated dunning, payment plans, and external placements.',
+    capabilities: [
+      'Portfolio Aging & Analytics',
+      'Organization & Policy Controls',
+      'Debtor CRM & Duplicate Merge',
+      'Multi-Bucket Receivables',
+      'Collection Case Management',
+    ],
   },
   collector: {
-    title: 'Internal Collector Workspace',
-    subtitle: 'Daily assigned case queues, call notes, promises-to-pay, negotiation limits, and collector KPIs.',
-    upcomingWave: 'Wave 03 — Internal Collector Queues, Workflows & Payment Plans',
-    modules: ['COL-06 Assigned Cases', 'COL-08 Daily Work Queue', 'COL-11 Payment Plans & PTP', 'COL-15 Multi-Channel Notices'],
+    title: 'Collector Desk',
+    subtitle:
+      'Work assigned daily queues, log contact outcomes, schedule promises-to-pay, and structure installment plans.',
+    capabilities: [
+      'Prioritized Daily Worklist',
+      'Promises-to-Pay Follow-Up',
+      'Installment & Settlement Proposals',
+      'Omnichannel Debtor Notices',
+    ],
   },
   agency: {
-    title: 'Collection Agency & Specialist Portal',
-    subtitle: 'Review anonymized referrals, accept contracts, assign external collector staff, and track verified commissions.',
-    upcomingWave: 'Wave 04 — Collections Marketplace, Contracts & Commission Billing',
-    modules: ['COL-09 Agency Profile & Licenses', 'Anonymized Case Referrals', 'Active Recovery Contracts', 'COL-14 Commission Statements'],
+    title: 'Agency Partner Portal',
+    subtitle:
+      'Evaluate anonymized portfolio mandates, execute contingency contracts, manage collector desks, and review verified commission statements.',
+    capabilities: [
+      'Agency Credentials & Jurisdiction Licenses',
+      'Anonymized Mandate & RFP Review',
+      'Active Placement Contracts & Staff Queues',
+      'Verified Contingency Fee Statements',
+    ],
   },
   legal: {
-    title: 'Legal Professional & Mediation Portal',
-    subtitle: 'Handle authorized legal referrals, fee quotations, court schedules, settlements, and privileged document vaults.',
-    upcomingWave: 'Wave 05 — Legal Services Marketplace & Privileged Case Vault',
-    modules: ['COL-10 Legal Referrals & Quotes', 'Court & Hearing Schedule', 'Privileged Legal Vault', 'Mediated Settlements & Judgments'],
+    title: 'Legal & Mediation Counsel',
+    subtitle:
+      'Review human-authorized commercial referrals, submit stage fee quotations, track court milestones, and manage privileged vaults.',
+    capabilities: [
+      'Authorized Legal Referrals & Evidentiary Dossiers',
+      'Stage Fee Quotations',
+      'Hearings, Filings & Mediation Calendar',
+      'Privileged Document Vault',
+    ],
   },
   debtor: {
-    title: 'Debtor Self-Service Back-Office',
-    subtitle: 'Review verified obligations, download statements, pay online, upload payment proof, or request voluntary payment plans.',
-    upcomingWave: 'Wave 03 — Debtor Back-Office, Payment Plans & Optional FiBUIN Link',
-    modules: ['My Obligations & Creditors', 'COL-11 Voluntary Installment Plans', 'COL-12 Pay Online / Upload Proof', 'Disputes & Optional FiBUIN Consent'],
+    title: 'Debtor Self-Service',
+    subtitle:
+      'Inspect itemized statements across creditors, pay directly online, upload wire receipts, or request an installment schedule.',
+    capabilities: [
+      'Multi-Creditor Statement Overview',
+      'Voluntary Installment Schedules',
+      'Direct Online Payment & Wire Proof Upload',
+      'Formal Disputes & Optional FiBUIN Referral',
+    ],
   },
   auditor: {
-    title: 'Compliance & Audit Center',
-    subtitle: 'Read-only inspection of immutable audit logs, consents, disputes, contact limits, and regulatory retention.',
-    upcomingWave: 'Wave 04 — Compliance Center, Dispute Audits & Regulatory Exports',
-    modules: ['COL-17 Immutable Audit Logs', 'Consent & Lawful-Basis Registry', 'Dispute & Quiet-Hour Verification', 'COL-16 Compliance Exports'],
+    title: 'Compliance & Audit Desk',
+    subtitle:
+      'Read-only inspection of immutable audit logs, channel consents, dispute holds, quiet-hour adherence, and retention records.',
+    capabilities: [
+      'Immutable Financial & Access Audit Trail',
+      'Debtor Consent & Lawful-Basis Registry',
+      'Dispute Hold & Quiet-Hour Verification',
+      'Regulatory Examination Exports',
+    ],
   },
 };
 
@@ -103,7 +133,7 @@ export const RolePortalWorkspace: React.FC<{
 
   const handleToggleMfa = async (nextState: boolean) => {
     if (!mfaPassword) {
-      setErr('Enter your current password to toggle Multi-Factor Authentication.');
+      setErr('Enter your current password to update Multi-Factor Authentication.');
       return;
     }
     setErr(null);
@@ -126,9 +156,10 @@ export const RolePortalWorkspace: React.FC<{
   const navItems = [
     {
       to: `/${portalPrefix}`,
-      label: 'Workspace Foundation',
+      label: 'Workspace Overview',
       icon: <LayoutDashboard className="w-5 h-5" strokeWidth={1.75} />,
       end: true,
+      group: 'Workspace',
     },
   ];
 
@@ -156,13 +187,10 @@ export const RolePortalWorkspace: React.FC<{
         navigate('/login');
       }}
     >
-      <div className="space-y-grid-gap">
+      <div className="space-y-6">
         <div>
-          <StatusBadge tone="teal" dot>
-            Wave 01 Foundation Active • Tenant Isolation Enforced
-          </StatusBadge>
-          <h1 className="font-h1 text-h1 text-heading mt-unit-2">{cfg.title}</h1>
-          <p className="font-body text-body text-body mt-0.5">{cfg.subtitle}</p>
+          <h1 className="font-h1 text-h1 text-heading">{cfg.title}</h1>
+          <p className="font-small text-small text-body mt-1">{cfg.subtitle}</p>
         </div>
 
         {msg && <AlertBanner tone="success">{msg}</AlertBanner>}
@@ -170,68 +198,71 @@ export const RolePortalWorkspace: React.FC<{
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-grid-gap">
           <KpiCard
-            label="Isolated Tenant ID"
-            value={`#${workspaceInfo?.isolated_tenant_id ?? user.tenant?.id ?? 'Global'}`}
+            label="Organization Account"
+            value={user.tenant?.name ?? 'Active Organization'}
             delta={user.tenant?.status ?? 'active'}
             deltaTone="success"
-            subtitle={user.tenant?.name}
+            subtitle={`ID #${workspaceInfo?.isolated_tenant_id ?? user.tenant?.id ?? '1'}`}
             icon={iconByPrefix}
           />
           <KpiCard
-            label="Base Currency & Locale"
+            label="Settlement Currency & Locale"
             value={user.tenant?.base_currency_code ?? 'USD'}
             delta={(user.tenant?.default_language_code ?? 'en').toUpperCase()}
             deltaTone="primary"
             subtitle={user.tenant?.timezone ?? 'UTC'}
           />
           <KpiCard
-            label="Granted Permissions"
-            value={user.permissions.length}
+            label="Role Access Scope"
+            value={`${user.permissions.length} scopes`}
             delta={user.roles[0]?.name ?? portalPrefix}
             deltaTone="teal"
-            subtitle="RBAC & Case-Level ACL Ready"
+            subtitle="Case-level ACL enforced"
             icon={<Lock className="w-5 h-5" strokeWidth={1.75} />}
           />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-grid-gap">
-          <Card className="lg:col-span-7 space-y-unit-3">
-            <h3 className="font-h3 text-h3 text-heading">
-              Portal Namespace Architecture (`/{portalPrefix}/*`)
-            </h3>
-            <p className="font-small text-small text-body">
-              Authentication, tenant-scoped PostgreSQL context, cross-subdomain REST API security, and the Brand Design System shell are active for this portal. Scheduled operational screens unlock in <strong>{cfg.upcomingWave}</strong>:
-            </p>
-            <div className="flex flex-wrap gap-unit-2 pt-unit-1">
-              {cfg.modules.map((m) => (
-                <StatusBadge key={m} tone="primary">
-                  {m}
-                </StatusBadge>
+          <Card className="lg:col-span-7 space-y-4">
+            <div>
+              <h2 className="font-h3 text-h3 text-heading">Assigned Operational Capabilities</h2>
+              <p className="font-small text-small text-body mt-1">
+                Your organization profile, tenant isolation boundary, and role permissions are active.
+              </p>
+            </div>
+            <div className="divide-y divide-border border-t border-border">
+              {cfg.capabilities.map((cap) => (
+                <div key={cap} className="py-3 flex items-center justify-between text-[13.5px]">
+                  <span className="font-medium text-heading">{cap}</span>
+                  <StatusBadge tone="teal" dot>
+                    Provisioned
+                  </StatusBadge>
+                </div>
               ))}
             </div>
           </Card>
 
-          <Card className="lg:col-span-5 space-y-unit-3">
-            <div className="flex items-center gap-unit-2">
-              <KeyRound className="w-5 h-5 text-primary-blue" strokeWidth={1.75} />
-              <h3 className="font-h3 text-h3 text-heading">Account MFA Security</h3>
+          <Card className="lg:col-span-5 space-y-3.5">
+            <div className="flex items-center gap-2">
+              <KeyRound className="w-4 h-4 text-primary-blue" strokeWidth={1.75} />
+              <h2 className="font-h3 text-h3 text-heading">Multi-Factor Authentication</h2>
             </div>
             <p className="font-small text-small text-body">
-              Protect financial & debtor operations with 6-digit Multi-Factor Authentication challenges on login.
+              Require a 6-digit verification challenge at sign-in to protect sensitive financial and case records.
             </p>
             <Input
-              label="Confirm Current Password"
+              label="Current password"
               type="password"
               value={mfaPassword}
               onChange={(e) => setMfaPassword(e.target.value)}
-              placeholder="Enter password to toggle MFA"
+              placeholder="Confirm password to change MFA"
             />
-            <div className="flex items-center justify-between pt-unit-1">
+            <div className="flex items-center justify-between pt-1">
               <ToggleSwitch
                 checked={user.mfa_enabled}
                 disabled={mfaSaving}
                 onChange={handleToggleMfa}
-                label={user.mfa_enabled ? 'MFA Enabled' : 'MFA Disabled'}
+                label={user.mfa_enabled ? 'MFA active' : 'MFA off'}
               />
               <Button
                 variant="secondary"
@@ -239,7 +270,7 @@ export const RolePortalWorkspace: React.FC<{
                 loading={mfaSaving}
                 onClick={() => handleToggleMfa(!user.mfa_enabled)}
               >
-                {user.mfa_enabled ? 'Disable MFA' : 'Enable MFA'}
+                {user.mfa_enabled ? 'Turn off' : 'Turn on'}
               </Button>
             </div>
           </Card>

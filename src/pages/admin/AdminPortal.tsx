@@ -47,59 +47,70 @@ export const AdminPortal: React.FC = () => {
   const navItems = [
     {
       to: '/admin',
-      label: 'Collections Overview',
+      label: 'Overview',
       icon: <LayoutDashboard className="w-5 h-5" strokeWidth={1.75} />,
       end: true,
-    },
-    {
-      to: '/admin/debtors',
-      label: 'Debtors',
-      icon: <Users className="w-5 h-5" strokeWidth={1.75} />,
-    },
-    {
-      to: '/admin/receivables',
-      label: 'Receivables',
-      icon: <FileSpreadsheet className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Analytics',
     },
     {
       to: '/admin/aging',
       label: 'Portfolio Aging',
       icon: <BarChart3 className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Analytics',
+    },
+    {
+      to: '/admin/debtors',
+      label: 'Debtors',
+      icon: <Users className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Portfolio & CRM',
+    },
+    {
+      to: '/admin/receivables',
+      label: 'Receivables',
+      icon: <FileSpreadsheet className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Portfolio & CRM',
     },
     {
       to: '/admin/cases',
       label: 'Collection Cases',
       icon: <Briefcase className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Recovery Operations',
     },
     {
       to: '/admin/workflows',
-      label: 'Workflows & Notices',
+      label: 'Dunning Workflows',
       icon: <Workflow className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Recovery Operations',
     },
     {
       to: '/admin/collectors',
       label: 'Internal Collectors',
       icon: <Headphones className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Recovery Operations',
     },
     {
       to: '/admin/payment-plans',
       label: 'Plans & Settlements',
       icon: <CalendarClock className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Treasury & GL',
     },
     {
       to: '/admin/payments',
-      label: 'Payments & GL Ledger',
+      label: 'Payments & Ledger',
       icon: <CreditCard className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Treasury & GL',
     },
     {
       to: '/admin/disputes',
       label: 'Disputes & Holds',
       icon: <AlertTriangle className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Governance',
     },
     {
       to: '/admin/settings',
       label: 'Policies & Settings',
       icon: <Settings className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Governance',
     },
   ];
 

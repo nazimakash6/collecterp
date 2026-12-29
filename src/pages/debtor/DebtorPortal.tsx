@@ -649,21 +649,25 @@ export const DebtorPortal: React.FC = () => {
       label: 'My Obligations',
       icon: <LayoutDashboard className="w-5 h-5" strokeWidth={1.75} />,
       end: true,
+      group: 'Account',
     },
     {
       to: '/debtor/plans',
       label: 'Plans & Settlements',
       icon: <Handshake className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Account',
     },
     {
       to: '/debtor/payments',
       label: 'Payments & Receipts',
       icon: <ReceiptIcon className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Account',
     },
     {
       to: '/debtor/support',
       label: 'Disputes & Messages',
       icon: <MessageSquare className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Support',
     },
   ];
 
@@ -671,15 +675,9 @@ export const DebtorPortal: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-unit-4">
         <div>
-          <p className="font-label text-label text-primary-blue uppercase tracking-wider">
-            Section 9 • Free Debtor Self-Service Back-Office
-          </p>
-          <h1 className="font-h1 text-h1 text-heading mt-0.5">
-            My Obligations & Voluntary Resolution Options
-          </h1>
+          <h1 className="font-h1 text-h1 text-heading">My Obligations &amp; Statements</h1>
           <p className="font-small text-small text-body mt-1">
-            Review transparent itemized balances across creditors, pay directly, request installment
-            plans, or raise a verified dispute.
+            Review itemized balances by creditor, pay directly, propose an installment schedule, or file a billing dispute.
           </p>
         </div>
         <Button
@@ -907,7 +905,7 @@ export const DebtorPortal: React.FC = () => {
                     {formatMoney(Number(ref.authorized_payoff_amount), ref.currency_code)}
                   </p>
                   <p className="font-caption text-caption text-body">
-                    Original debt remains active until creditor verifies settlement (suspends_original_debt: false)
+                    Original obligation remains active until verified settlement reaches the creditor.
                   </p>
                 </div>
                 <StatusBadge tone="info" dot>
@@ -1148,8 +1146,8 @@ export const DebtorPortal: React.FC = () => {
       <Modal
         open={fibuinModalOpen}
         onClose={() => setFibuinModalOpen(false)}
-        title="Optional External Financing Referral (FiBUIN Finance Connect)"
-        description="Strict Non-Lending & Explicit Consent Boundary (Section 17)"
+        title="External Financing Referral (FiBUIN Finance Connect)"
+        description="Optional payoff referral to an independent external platform"
         footer={
           latestFibuinReferral ? (
             <Button variant="primary" onClick={() => setFibuinModalOpen(false)}>

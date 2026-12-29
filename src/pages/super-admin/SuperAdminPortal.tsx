@@ -890,7 +890,7 @@ const SuperAdminLocalization: React.FC = () => {
                 onChange={(v) =>
                   setRuleForm({ ...ruleForm, commissions_legally_validated: v })
                 }
-                label="Country Commissions Legally Approved (Section 20)"
+                label="Contingency Commissions Permitted by Local Law"
               />
             </div>
           </div>
@@ -1173,7 +1173,7 @@ const SuperAdminAuditAndRbac: React.FC = () => {
         />
       ) : (
         <DataTable
-          title="Granular Role-Based Access Control (Section 15)"
+          title="Role-Based Access Control Matrix"
           loading={loading}
           rows={roles}
           rowKey={(r) => r.id}
@@ -1220,29 +1220,34 @@ export const SuperAdminPortal: React.FC = () => {
   const navItems = [
     {
       to: '/super-admin',
-      label: 'Platform Overview',
+      label: 'Overview',
       icon: <LayoutDashboard className="w-5 h-5" strokeWidth={1.75} />,
       end: true,
+      group: 'Platform',
     },
     {
       to: '/super-admin/tenants',
-      label: 'Tenants & KYC',
+      label: 'Organizations & KYC',
       icon: <Building2 className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Platform',
     },
     {
       to: '/super-admin/localization',
-      label: 'Countries & FX',
+      label: 'Jurisdictions & FX',
       icon: <Globe2 className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Commercial & Rules',
     },
     {
       to: '/super-admin/plans',
       label: 'Subscription Plans',
       icon: <CreditCard className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Commercial & Rules',
     },
     {
       to: '/super-admin/audit-logs',
-      label: 'Audit & RBAC',
+      label: 'Audit Trail & RBAC',
       icon: <Activity className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Security',
     },
   ];
 

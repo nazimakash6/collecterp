@@ -13,21 +13,24 @@ import {
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   selected?: boolean;
   noPadding?: boolean;
+  interactive?: boolean;
 }
 
 export const Card: React.FC<CardProps> = ({
   selected = false,
   noPadding = false,
+  interactive = true,
   className,
   children,
   ...rest
 }) => (
   <div
     className={clsx(
-      'rounded-card transition-colors duration-state-change',
+      'rounded-card surface-hairline transition-all duration-200',
       selected
-        ? 'border-2 border-primary-blue bg-primary-tint/30'
-        : 'border border-border bg-card-background',
+        ? 'border-2 border-primary-blue bg-primary-tint/25'
+        : 'border border-border bg-card-background hover:border-[#CBD5E1]',
+      interactive && 'hover:shadow-[0_10px_24px_-8px_rgba(16,36,58,0.08)]',
       !noPadding && 'p-card-pad',
       className
     )}
@@ -46,16 +49,51 @@ export type SemanticTone =
   | 'teal'
   | 'neutral';
 
-const BADGE_STYLES: Record<SemanticTone, { pill: string; dot: string }> = {
-  success: { pill: 'bg-success-tint text-success-text', dot: 'bg-success' },
-  warning: { pill: 'bg-warning-tint text-warning-text', dot: 'bg-warning' },
-  danger: { pill: 'bg-danger-tint text-danger-text', dot: 'bg-danger' },
-  info: { pill: 'bg-info-tint text-info-text', dot: 'bg-info' },
-  primary: { pill: 'bg-primary-tint text-primary-text', dot: 'bg-primary-blue' },
-  teal: { pill: 'bg-teal-tint text-teal-text', dot: 'bg-teal' },
+const BADGE_STYLES: Record<
+  SemanticTone,
+  { pill: string; dot: string; text: string; bar: string }
+> = {
+  success: {
+    pill: 'bg-success-tint text-success-text border border-success/20',
+    dot: 'bg-success',
+    text: 'text-success-text',
+    bar: 'bg-success',
+  },
+  warning: {
+    pill: 'bg-warning-tint text-warning-text border border-warning/20',
+    dot: 'bg-warning',
+    text: 'text-warning-text',
+    bar: 'bg-warning',
+  },
+  danger: {
+    pill: 'bg-danger-tint text-danger-text border border-danger/20',
+    dot: 'bg-danger',
+    text: 'text-danger-text',
+    bar: 'bg-danger',
+  },
+  info: {
+    pill: 'bg-info-tint text-info-text border border-info/20',
+    dot: 'bg-info',
+    text: 'text-info-text',
+    bar: 'bg-info',
+  },
+  primary: {
+    pill: 'bg-primary-tint text-primary-text border border-primary-blue/20',
+    dot: 'bg-primary-blue',
+    text: 'text-primary-blue',
+    bar: 'bg-primary-blue',
+  },
+  teal: {
+    pill: 'bg-teal-tint text-teal-text border border-teal/20',
+    dot: 'bg-teal',
+    text: 'text-teal',
+    bar: 'bg-teal',
+  },
   neutral: {
     pill: 'bg-secondary-background border border-border text-heading',
-    dot: 'bg-body',
+    dot: 'bg-muted',
+    text: 'text-body',
+    bar: 'bg-muted',
   },
 };
 
@@ -76,12 +114,14 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1.5 px-unit-2 py-unit-1 rounded-full font-caption text-caption font-semibold whitespace-nowrap',
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] leading-[16px] font-semibold whitespace-nowrap',
         style.pill,
         className
       )}
     >
-      {dot && <span className={clsx('w-1.5 h-1.5 rounded-full shrink-0', style.dot)} aria-hidden="true" />}
+      {dot && (
+        <span className={clsx('w-1.5 h-1.5 rounded-full shrink-0', style.dot)} aria-hidden="true" />
+      )}
       {children}
     </span>
   );
@@ -103,29 +143,61 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   deltaTone = 'teal',
   subtitle,
   icon,
-}) => (
-  <Card className="flex flex-col justify-between gap-unit-3">
-    <div className="flex items-start justify-between gap-unit-2">
-      <span className="font-label text-label text-body">{label}</span>
-      {icon && (
-        <span className="w-9 h-9 rounded bg-secondary-background text-primary-blue inline-flex items-center justify-center shrink-0">
-          {icon}
-        </span>
-      )}
-    </div>
-    <div>
-      <p className="font-h1 text-h1 text-heading tabular-nums tracking-tight">{value}</p>
-      <div className="flex items-center gap-unit-2 mt-unit-1">
-        {delta && (
-          <StatusBadge tone={deltaTone} dot>
-            {delta}
-          </StatusBadge>
+}) => {
+  const toneStyle = BADGE_STYLES[deltaTone];
+  return (
+    <div className="group relative overflow-hidden rounded-card border border-border bg-card-background surface-hairline px-5 py-4 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:border-primary-blue/35 hover:shadow-[0_12px_24px_-8px_rgba(16,36,58,0.09)] transition-all duration-200">
+      <span
+        className={clsx(
+          'absolute top-0 left-0 right-0 h-[2.5px] opacity-80 group-hover:opacity-100 transition-opacity',
+          toneStyle.bar
         )}
-        {subtitle && <span className="font-caption text-caption text-body">{subtitle}</span>}
+        aria-hidden="true"
+      />
+      <div className="flex items-center justify-between gap-2 pt-0.5">
+        <span className="text-[12.5px] leading-[18px] font-medium text-body group-hover:text-heading transition-colors truncate">
+          {label}
+        </span>
+        {icon && (
+          <span
+            className="w-7 h-7 rounded-md bg-main-background border border-border/80 text-heading/75 group-hover:bg-primary-tint group-hover:border-primary-blue/25 group-hover:text-primary-blue inline-flex items-center justify-center shrink-0 transition-colors [&>svg]:w-3.5 [&>svg]:h-3.5"
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+        )}
+      </div>
+
+      <div>
+        <p className="font-h2 text-[25px] leading-[32px] font-extrabold text-heading tabular-nums tracking-[-0.025em]">
+          {value}
+        </p>
+
+        {(delta || subtitle) && (
+          <div className="mt-2 pt-2 border-t border-border/70 flex items-center justify-between gap-2 text-[12px] leading-[16px]">
+            {delta ? (
+              <span
+                className={clsx(
+                  'inline-flex items-center gap-1.5 font-semibold truncate',
+                  toneStyle.text
+                )}
+              >
+                <span
+                  className={clsx('w-1.5 h-1.5 rounded-full shrink-0', toneStyle.dot)}
+                  aria-hidden="true"
+                />
+                <span className="truncate">{delta}</span>
+              </span>
+            ) : (
+              <span />
+            )}
+            {subtitle && <span className="text-body tabular-nums truncate">{subtitle}</span>}
+          </div>
+        )}
       </div>
     </div>
-  </Card>
-);
+  );
+};
 
 export interface AlertBannerProps {
   tone?: 'success' | 'warning' | 'danger' | 'info';
@@ -145,19 +217,19 @@ export const AlertBanner: React.FC<AlertBannerProps> = ({
   const toneMap = {
     success: {
       box: 'bg-success-tint border-success/25 text-success-text',
-      icon: <CheckCircle2 className="w-5 h-5 shrink-0" strokeWidth={1.75} />,
+      icon: <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} />,
     },
     warning: {
       box: 'bg-warning-tint border-warning/25 text-warning-text',
-      icon: <AlertTriangle className="w-5 h-5 shrink-0" strokeWidth={1.75} />,
+      icon: <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} />,
     },
     danger: {
       box: 'bg-danger-tint border-danger/25 text-danger-text',
-      icon: <AlertCircle className="w-5 h-5 shrink-0" strokeWidth={1.75} />,
+      icon: <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} />,
     },
     info: {
       box: 'bg-info-tint border-info/25 text-info-text',
-      icon: <Info className="w-5 h-5 shrink-0" strokeWidth={1.75} />,
+      icon: <Info className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} />,
     },
   }[tone];
 
@@ -165,12 +237,12 @@ export const AlertBanner: React.FC<AlertBannerProps> = ({
     <div
       role="status"
       className={clsx(
-        'p-unit-4 rounded border flex items-start justify-between gap-unit-3',
+        'px-4 py-3 rounded border flex items-start justify-between gap-3',
         toneMap.box,
         className
       )}
     >
-      <div className="flex items-start gap-unit-3">
+      <div className="flex items-start gap-2.5">
         {toneMap.icon}
         <div className="font-small text-small">
           {title && <p className="font-semibold mb-0.5">{title}</p>}
@@ -195,7 +267,7 @@ export const Accordion: React.FC<{ items: AccordionItem[]; defaultOpenId?: strin
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? items[0]?.id ?? null);
 
   return (
-    <div className="border border-border rounded-card bg-card-background divide-y divide-border overflow-hidden">
+    <div className="border border-border rounded-card bg-card-background surface-hairline divide-y divide-border overflow-hidden">
       {items.map((item) => {
         const isOpen = openId === item.id;
         return (
@@ -204,17 +276,17 @@ export const Accordion: React.FC<{ items: AccordionItem[]; defaultOpenId?: strin
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenId(isOpen ? null : item.id)}
-              className="w-full h-12 px-unit-4 flex items-center justify-between text-left font-label text-label text-heading hover:bg-secondary-background transition-colors duration-state-change"
+              className="w-full h-12 px-5 flex items-center justify-between text-left font-label text-label text-heading hover:bg-main-background transition-colors duration-state-change"
             >
               <span>{item.title}</span>
               {isOpen ? (
-                <ChevronUp className="w-4 h-4 text-body" strokeWidth={1.75} />
+                <ChevronUp className="w-4 h-4 text-body shrink-0" strokeWidth={1.75} />
               ) : (
-                <ChevronDown className="w-4 h-4 text-body" strokeWidth={1.75} />
+                <ChevronDown className="w-4 h-4 text-body shrink-0" strokeWidth={1.75} />
               )}
             </button>
             {isOpen && (
-              <div className="p-unit-4 bg-main-background border-t border-border font-small text-small text-body">
+              <div className="px-5 py-4 bg-main-background/60 border-t border-border font-small text-[13.5px] leading-[21px] text-body">
                 {item.content}
               </div>
             )}
@@ -226,7 +298,9 @@ export const Accordion: React.FC<{ items: AccordionItem[]; defaultOpenId?: strin
 };
 
 export const SkeletonBlock: React.FC<{ className?: string }> = ({ className }) => (
-  <div className={clsx('animate-pulse bg-secondary-background rounded', className ?? 'h-4 w-full')} />
+  <div
+    className={clsx('animate-pulse bg-secondary-background rounded', className ?? 'h-4 w-full')}
+  />
 );
 
 export interface EmptyStateProps {
@@ -237,15 +311,15 @@ export interface EmptyStateProps {
 }
 
 export const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, description, action }) => (
-  <div className="p-content-pad rounded-card border border-dashed border-border bg-main-background flex flex-col items-center justify-center text-center gap-unit-3">
-    <div className="w-12 h-12 rounded-card bg-card-background border border-border text-primary-blue inline-flex items-center justify-center">
-      {icon ?? <Inbox className="w-6 h-6" strokeWidth={1.75} />}
+  <div className="py-10 px-6 rounded-card border border-dashed border-border bg-main-background/60 flex flex-col items-center justify-center text-center gap-2.5">
+    <div className="w-10 h-10 rounded bg-card-background border border-border text-body inline-flex items-center justify-center">
+      {icon ?? <Inbox className="w-5 h-5" strokeWidth={1.75} />}
     </div>
     <div className="max-w-md">
-      <h3 className="font-h4 text-h4 text-heading">{title}</h3>
-      <p className="font-small text-small text-body mt-unit-1">{description}</p>
+      <h3 className="font-h4 text-[15px] font-semibold text-heading">{title}</h3>
+      <p className="font-small text-small text-body mt-0.5">{description}</p>
     </div>
-    {action && <div className="mt-unit-1">{action}</div>}
+    {action && <div className="mt-1">{action}</div>}
   </div>
 );
 
@@ -262,7 +336,10 @@ export interface TabsProps {
 }
 
 export const Tabs: React.FC<TabsProps> = ({ tabs, activeId, onChange }) => (
-  <div role="tablist" className="border-b border-border flex items-center gap-unit-4 overflow-x-auto">
+  <div
+    role="tablist"
+    className="border-b border-border flex items-center gap-5 overflow-x-auto"
+  >
     {tabs.map((tab) => {
       const active = tab.id === activeId;
       return (
@@ -273,9 +350,9 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeId, onChange }) => (
           aria-selected={active}
           onClick={() => onChange(tab.id)}
           className={clsx(
-            'h-11 px-unit-1 inline-flex items-center gap-unit-2 border-b-2 font-label text-label whitespace-nowrap transition-colors duration-state-change',
+            'h-10 px-0.5 inline-flex items-center gap-2 border-b-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors duration-state-change',
             active
-              ? 'border-primary-blue text-primary-blue'
+              ? 'border-primary-blue text-heading'
               : 'border-transparent text-body hover:text-heading'
           )}
         >
@@ -283,8 +360,10 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeId, onChange }) => (
           {typeof tab.count === 'number' && (
             <span
               className={clsx(
-                'px-unit-2 py-0.5 rounded-full font-caption text-caption font-semibold tabular-nums',
-                active ? 'bg-primary-tint text-primary-text' : 'bg-secondary-background text-body'
+                'px-1.5 py-0.5 rounded text-[11px] leading-[14px] font-semibold tabular-nums',
+                active
+                  ? 'bg-primary-tint text-primary-text'
+                  : 'bg-secondary-background text-body'
               )}
             >
               {tab.count}

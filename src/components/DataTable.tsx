@@ -53,7 +53,7 @@ export function DataTable<T>({
   bulkActions,
   toolbar,
   emptyTitle = 'No records match the active criteria',
-  emptyDescription = 'Adjust your filters or create a new record to get started.',
+  emptyDescription = 'Adjust your filters or add a new record to get started.',
   pagination,
   onPageChange,
 }: DataTableProps<T>) {
@@ -75,16 +75,22 @@ export function DataTable<T>({
   };
 
   return (
-    <div className="bg-card-background border border-border rounded-card overflow-hidden">
+    <div className="bg-card-background border border-border rounded-card surface-hairline overflow-hidden">
       {(title || toolbar || (selectable && selectedKeys.length > 0)) && (
-        <div className="p-card-pad border-b border-border flex flex-wrap items-center justify-between gap-unit-3">
+        <div className="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-3">
           <div>
-            {title && <h3 className="font-h3 text-h3 text-heading">{title}</h3>}
-            {subtitle && <p className="font-caption text-caption text-body mt-0.5">{subtitle}</p>}
+            {title && (
+              <h3 className="font-h4 text-[15.5px] leading-[22px] font-bold text-heading">
+                {title}
+              </h3>
+            )}
+            {subtitle && (
+              <p className="text-[12.5px] leading-[18px] text-body mt-0.5">{subtitle}</p>
+            )}
           </div>
-          <div className="flex flex-wrap items-center gap-unit-2">
+          <div className="flex flex-wrap items-center gap-2">
             {selectable && selectedKeys.length > 0 && (
-              <div className="inline-flex items-center gap-unit-2 px-unit-3 py-1.5 rounded bg-primary-tint text-primary-text font-caption text-caption font-semibold tabular-nums">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-primary-tint text-primary-text text-[12px] font-semibold tabular-nums">
                 <span>{selectedKeys.length} selected</span>
                 {bulkActions}
               </div>
@@ -96,10 +102,10 @@ export function DataTable<T>({
 
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse min-w-[680px]">
-          <thead className="bg-secondary-background border-b border-border h-input-height">
+          <thead className="bg-[#F8FAFC] border-b border-border">
             <tr>
               {selectable && (
-                <th className="w-10 px-unit-4">
+                <th className="w-10 px-4 py-2.5">
                   <input
                     type="checkbox"
                     aria-label="Select all rows"
@@ -113,7 +119,7 @@ export function DataTable<T>({
                 <th
                   key={col.key}
                   className={clsx(
-                    'px-unit-4 py-unit-3 font-table text-table-header uppercase text-body whitespace-nowrap',
+                    'px-4 py-2.5 text-[11px] leading-[16px] font-semibold uppercase tracking-[0.06em] text-body whitespace-nowrap',
                     col.align === 'right' && 'text-right',
                     col.align === 'center' && 'text-center',
                     col.widthClass
@@ -125,17 +131,17 @@ export function DataTable<T>({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-border/80">
             {loading ? (
               Array.from({ length: 4 }).map((_, idx) => (
-                <tr key={idx} className={compact ? 'h-10' : 'h-[52px]'}>
+                <tr key={idx} className={compact ? 'h-10' : 'h-12'}>
                   {selectable && (
-                    <td className="px-unit-4">
+                    <td className="px-4">
                       <SkeletonBlock className="w-4 h-4" />
                     </td>
                   )}
                   {columns.map((col) => (
-                    <td key={col.key} className="px-unit-4 py-unit-3">
+                    <td key={col.key} className="px-4 py-3">
                       <SkeletonBlock className="h-3.5 w-3/4" />
                     </td>
                   ))}
@@ -143,7 +149,7 @@ export function DataTable<T>({
               ))
             ) : rows.length === 0 ? (
               <tr>
-                <td colSpan={columns.length + (selectable ? 1 : 0)} className="p-card-pad">
+                <td colSpan={columns.length + (selectable ? 1 : 0)} className="p-6">
                   <EmptyState title={emptyTitle} description={emptyDescription} />
                 </td>
               </tr>
@@ -155,13 +161,13 @@ export function DataTable<T>({
                   <tr
                     key={key}
                     className={clsx(
-                      compact ? 'h-10' : 'h-[52px]',
+                      compact ? 'h-10' : 'h-[50px]',
                       'transition-colors duration-state-change',
-                      isSelected ? 'bg-primary-tint/40' : 'hover:bg-main-background'
+                      isSelected ? 'bg-primary-tint/35' : 'hover:bg-[#F8FAFC]'
                     )}
                   >
                     {selectable && (
-                      <td className="px-unit-4">
+                      <td className="px-4">
                         <input
                           type="checkbox"
                           aria-label={`Select row ${key}`}
@@ -175,8 +181,8 @@ export function DataTable<T>({
                       <td
                         key={col.key}
                         className={clsx(
-                          'px-unit-4 font-body text-body text-heading',
-                          compact ? 'py-unit-2' : 'py-unit-3',
+                          'px-4 text-[13.5px] leading-[20px] text-heading',
+                          compact ? 'py-2' : 'py-2.5',
                           col.align === 'right' && 'text-right tabular-nums',
                           col.align === 'center' && 'text-center',
                           col.tabular && 'tabular-nums'
@@ -194,28 +200,28 @@ export function DataTable<T>({
       </div>
 
       {pagination && pagination.total > 0 && (
-        <div className="px-unit-4 py-unit-3 border-t border-border flex flex-wrap items-center justify-between gap-unit-2 font-small text-small">
+        <div className="px-5 py-3 border-t border-border bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
           <span className="text-body tabular-nums">
-            Showing {pagination.from ?? 1}–{pagination.to ?? rows.length} of {pagination.total} records
+            Showing {pagination.from ?? 1}–{pagination.to ?? rows.length} of {pagination.total}
           </span>
-          <div className="flex items-center gap-unit-1">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               disabled={pagination.current_page <= 1}
               onClick={() => onPageChange?.(pagination.current_page - 1)}
-              className="px-unit-3 py-1 rounded border border-border text-heading disabled:text-muted disabled:cursor-not-allowed hover:bg-secondary-background"
+              className="px-2.5 py-1 rounded border border-border bg-card-background text-heading font-medium disabled:text-muted disabled:cursor-not-allowed hover:bg-secondary-background"
             >
-              Prev
+              Previous
             </button>
-            <span className="px-unit-3 py-1 rounded bg-primary-blue text-on-primary font-semibold tabular-nums">
-              {pagination.current_page}
+            <span className="px-2.5 py-1 text-body tabular-nums">
+              Page <strong className="text-heading">{pagination.current_page}</strong> of{' '}
+              {pagination.last_page}
             </span>
-            <span className="px-unit-2 text-body tabular-nums">/ {pagination.last_page}</span>
             <button
               type="button"
               disabled={pagination.current_page >= pagination.last_page}
               onClick={() => onPageChange?.(pagination.current_page + 1)}
-              className="px-unit-3 py-1 rounded border border-border text-heading disabled:text-muted disabled:cursor-not-allowed hover:bg-secondary-background"
+              className="px-2.5 py-1 rounded border border-border bg-card-background text-heading font-medium disabled:text-muted disabled:cursor-not-allowed hover:bg-secondary-background"
             >
               Next
             </button>

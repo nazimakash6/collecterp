@@ -372,11 +372,13 @@ export const CollectorPortal: React.FC = () => {
       label: 'Daily Work Queue',
       icon: <ListTodo className="w-5 h-5" strokeWidth={1.75} />,
       end: true,
+      group: 'Workbench',
     },
     {
       to: '/collector/promises',
       label: 'Promises to Pay',
       icon: <CalendarCheck2 className="w-5 h-5" strokeWidth={1.75} />,
+      group: 'Workbench',
     },
   ];
 
@@ -384,16 +386,11 @@ export const CollectorPortal: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-unit-4">
         <div>
-          <p className="font-label text-label text-primary-blue uppercase tracking-wider">
-            Section 8 • Internal Collector Desk ({profile?.employee_code || 'COL-101'})
-          </p>
-          <h1 className="font-h1 text-h1 text-heading mt-0.5">
-            Prioritized Daily Recovery Queue
-          </h1>
+          <h1 className="font-h1 text-h1 text-heading">Daily Recovery Queue</h1>
           <p className="font-small text-small text-body mt-1">
-            Authority threshold: up to {profile?.max_discount_percent ?? 10}% settlement discount &{' '}
-            {profile?.max_installment_months ?? 12} installment months (higher terms auto-route to
-            supervisor).
+            Mandate authority ({profile?.employee_code || 'COL-101'}): up to{' '}
+            {profile?.max_discount_percent ?? 10}% settlement discount and{' '}
+            {profile?.max_installment_months ?? 12}-month installment plans.
           </p>
         </div>
         <StatusBadge tone="teal" dot>
@@ -452,10 +449,10 @@ export const CollectorPortal: React.FC = () => {
   const PromisesView = (
     <div className="space-y-6">
       <div>
-        <p className="font-label text-label text-primary-blue uppercase tracking-wider">
-          COL-11 • Collector Follow-Up Commitments
+        <h1 className="font-h1 text-h1 text-heading">Promises to Pay</h1>
+        <p className="font-small text-small text-body mt-1">
+          Follow-up commitments scheduled with account holders across your assigned cases.
         </p>
-        <h1 className="font-h1 text-h1 text-heading mt-0.5">Promises-to-Pay Tracker</h1>
       </div>
       <DataTable
         title="Scheduled Debtor Payment Commitments"

@@ -418,15 +418,9 @@ export const AdminWorkflowsAndCommsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-unit-4">
         <div>
-          <p className="font-label text-label text-primary-blue uppercase tracking-wider">
-            COL-07 & COL-15 • Automated Dunning & Omnichannel Notices
-          </p>
-          <h1 className="font-h1 text-h1 text-heading mt-0.5">
-            Workflows, Lifecycle Rules & Communications
-          </h1>
+          <h1 className="font-h1 text-h1 text-heading">Dunning Workflows &amp; Notices</h1>
           <p className="font-small text-small text-body mt-1">
-            Enforces country quiet hours, frequency caps, automatic pause on verified disputes, and
-            instant stop upon settlement.
+            Automated pre-due and past-due cadences honoring local quiet hours, daily contact limits, and dispute holds.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-unit-2">
