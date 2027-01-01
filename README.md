@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Collecta ERP
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A multi-tenant collections management SaaS platform for managing tenants, accounts, collections workflows and payments — built with a React + TypeScript frontend and a Laravel API backend.
 
-Currently, two official plugins are available:
+## Overview
+Collecta ERP helps collections teams run their operation from one system: each tenant works in its own workspace, with role-based access controlling who can see and do what, and an audit trail recording activity across the platform.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- **Multi-tenancy** — isolated tenant workspaces on a shared SaaS platform
+- **Role-based access control (RBAC)** — granular permissions per role and user
+- **Multi-factor authentication (MFA)** — an extra layer of account security at sign-in
+- **Audit logging** — activity tracking for accountability and compliance reviews
+- **Collections management** — accounts, balances and collections workflows in one place
+- **Payments** — payment recording and tracking against collections accounts
 
-## React Compiler
+## Tech stack
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Backend:** PHP, Laravel (REST API)
+- **Database:** MySQL
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Getting started
+```bash
+npm install
+npm run dev
 ```
+The frontend expects the Laravel API backend to be running and reachable; configure the API endpoint in your environment file (see `.env.example`).
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Author
+**Muhammad Nazim** — Full-Stack Software Engineer, Founder & Lead Developer at Brilliant Soft Tech
+
+## Contact
+- Email: projects@brilliantsofttech.com
+- Website: https://www.brilliantsofttech.com
+- GitHub: https://github.com/nazimakash6
